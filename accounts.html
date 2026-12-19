@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a50">
+  <meta name="description" content="Connect and manage your social media accounts in VEEKORA.">
+  <title>Connect Accounts | VEEKORA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--page,#f6f8fb);color:var(--text,#14233b)}
+    .shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+    .sidebar{position:sticky;top:0;height:100vh;padding:24px 17px;background:#102a50;color:#fff;display:flex;flex-direction:column;z-index:20}
+    .brand{display:flex;align-items:center;gap:10px;padding:0 10px 27px;color:#fff;text-decoration:none;font-size:18px;font-weight:800;letter-spacing:.04em}
+    .nav{display:grid;gap:7px}
+    .nav a,.nav button{min-height:46px;padding:0 13px;display:flex;align-items:center;gap:12px;border:0;border-radius:10px;background:transparent;color:#dbe5f2;text-decoration:none;text-align:left;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+    .nav a:hover,.nav button:hover{background:#ffffff1c;color:#fff}
+    .nav a[aria-current=page]{background:#e0b84f;color:#0a1931}
+    .nav-symbol{width:20px;text-align:center}
+    .sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff26;padding-top:14px}
+    .main{min-width:0;padding:28px clamp(16px,3vw,42px) 48px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}
+    .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--border,#dce3ec);border-radius:10px;background:var(--surface,#fff);color:var(--text,#14233b)}
+    .user{color:var(--body,#586579);font-size:13px}
+    .heading{margin-bottom:22px}
+    .eyebrow{color:#b88a20;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h1{margin:7px 0;color:var(--text,#14233b);font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}
+    .muted{margin:0;color:var(--body,#586579);font-size:14px;line-height:1.65}
+    .panel{padding:19px;margin-bottom:18px;background:var(--surface,#fff);border:1px solid var(--border,#e1e7ef);border-radius:15px}
+    .notice{padding:14px 16px;border-radius:11px;background:var(--soft,#eef2f7);color:var(--body,#586579);font-size:13px;line-height:1.65;margin:18px 0}
+    .notice strong{color:var(--text,#14233b)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .platform{min-width:0;padding:17px;border:1px solid var(--border,#e1e7ef);border-radius:13px;background:var(--surface,#fff);display:flex;flex-direction:column;gap:11px}
+    .platform-top{display:flex;align-items:center;gap:11px}
+    .logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--soft,#eef2f7);display:grid;place-items:center;font-weight:800;font-size:17px;color:var(--text,#14233b)}
+    .platform h2{margin:0;font-size:15px;color:var(--text,#14233b)}
+    .platform small{display:block;margin-top:4px;color:var(--body,#586579);font-size:11px;line-height:1.4}
+    .status{display:inline-flex;align-items:center;gap:7px;color:var(--body,#586579);font-size:12px;font-weight:700}
+    .dot{width:8px;height:8px;border-radius:50%;background:#9aa6b5}
+    .platform p{margin:0;min-height:42px;color:var(--body,#586579);font-size:12px;line-height:1.55}
+    .connect-btn{width:100%;min-height:43px;border:1px solid var(--border,#d5dce6);border-radius:9px;background:var(--soft,#f2f5f9);color:var(--body,#586579);font:inherit;font-size:12px;font-weight:700;cursor:not-allowed}
+    .platform-note{margin-top:16px;color:var(--body,#586579);font-size:12px;line-height:1.6}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+    .step{padding:13px;border-radius:10px;background:var(--soft,#f2f5f9)}
+    .step b{display:block;margin-bottom:5px;font-size:13px;color:var(--text,#14233b)}
+    .step span{color:var(--body,#586579);font-size:12px;line-height:1.5}
+    .footer-note{font-size:12px;color:var(--body,#586579);line-height:1.6;margin-top:18px}
+    .overlay{display:none}
+    html[data-theme=dark] .sidebar{background:#07162d}
+    html[data-theme=dark] .nav a[aria-current=page]{background:#e0b84f;color:#0a1931}
+    @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){
+      .shell{grid-template-columns:1fr}
+      .sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;transform:translateX(-105%);transition:transform .2s ease}
+      .sidebar.open{transform:translateX(0)}
+      .overlay.show{display:block;position:fixed;inset:0;background:#07132699;z-index:15}
+      .menu-btn{display:inline-grid;place-items:center}
+      .main{padding:17px 14px 35px}
+      .steps{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:15px}.user{display:none}}
+    @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="dashboard.html"><img src="assets/veekora-logo.png" alt="" width="38" height="38" style="object-fit:contain;border-radius:10px">VEEKORA</a>
+      <nav class="nav">
+        <a href="dashboard.html"><span class="nav-symbol">▦</span>Dashboard</a>
+        <a href="create.html"><span class="nav-symbol">＋</span>Create Post</a>
+        <a href="accounts.html" aria-current="page"><span class="nav-symbol">◎</span>Connect Accounts</a>
+        <a href="calendar.html"><span class="nav-symbol">▣</span>Calendar</a>
+        <a href="wallet.html"><span class="nav-symbol">◈</span>Wallet</a>
+        <a href="settings.html"><span class="nav-symbol">⚙</span>Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <nav class="nav"><button id="logoutBtn" type="button"><span class="nav-symbol">↪</span>Log out</button></nav>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div><div class="eyebrow">Account management</div><div class="muted">Your social publishing connections</div></div>
+        </div>
+        <div class="user" id="userEmail">Loading account…</div>
+      </header>
+
+      <section class="heading">
+        <h1>Connect your social accounts</h1>
+        <p class="muted">Authorize each social account you want VEEKORA to publish to. You can connect more than one account where a platform supports it.</p>
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:16px;margin:0 0 8px;color:var(--text,#14233b)">Your connection status</h2>
+        <p class="muted">No live connection records are available yet. Every platform below is currently marked <strong>Not connected</strong>. VEEKORA will only allow a destination to be selected after its authorization has been completed and verified by the backend.</p>
+        <div class="notice">
+          <strong>Secure connection setup is still being implemented.</strong>
+          The Connect actions are intentionally unavailable until the official OAuth integrations and secure Firebase backend functions are deployed. This prevents a button from falsely claiming that an account has been connected.
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Social platforms">
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">♪</div><div><h2>TikTok</h2><small>Video publishing</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Connect a TikTok account and grant the permissions supported by TikTok's publishing API.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">◎</div><div><h2>Instagram</h2><small>Photo and video</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Connect an eligible Instagram professional account and authorize the required publishing permissions.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">f</div><div><h2>Facebook</h2><small>Pages</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Authorize Facebook and choose the Pages your account is permitted to manage.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">▶</div><div><h2>YouTube</h2><small>Video publishing</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Authorize the Google account and select the YouTube channel available to that account.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">𝕏</div><div><h2>X</h2><small>Posts and media</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Authorize an X account. Publishing features depend on API access and the applicable platform plan.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">◉</div><div><h2>WhatsApp Status</h2><small>Capability review required</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Direct Status publishing is not assumed to be available through the official WhatsApp Business API.</p>
+          <button class="connect-btn" type="button" disabled>Not available for connection</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">in</div><div><h2>LinkedIn</h2><small>Professional publishing</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Authorize LinkedIn and request only the organization or member publishing scopes approved for the app.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">@</div><div><h2>Threads</h2><small>Text and supported media</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Authorize Threads and grant the scopes required for the supported publishing features.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+        <article class="platform">
+          <div class="platform-top"><div class="logo" aria-hidden="true">P</div><div><h2>Pinterest</h2><small>Pins and boards</small></div></div>
+          <div class="status"><span class="dot"></span>Not connected</div>
+          <p>Authorize Pinterest and select the boards the connected account is allowed to publish to.</p>
+          <button class="connect-btn" type="button" disabled>OAuth setup pending</button>
+        </article>
+      </section>
+
+      <section class="panel" style="margin-top:20px">
+        <h2 style="font-size:16px;margin:0 0 8px;color:var(--text,#14233b)">How account connection will work</h2>
+        <div class="steps">
+          <div class="step"><b>1. Start authorization</b><span>Choose Connect and continue to the platform's official authorization page.</span></div>
+          <div class="step"><b>2. Approve permissions</b><span>Review the requested permissions and approve access with the platform.</span></div>
+          <div class="step"><b>3. Verify the account</b><span>VEEKORA's backend validates the callback and stores tokens securely before showing Connected.</span></div>
+        </div>
+        <p class="footer-note">Access tokens and refresh tokens must remain on the secure backend and must never be exposed in browser code. You will be able to disconnect an account and reconnect it if authorization expires or is revoked. Some platforms may limit automated publishing or require additional app review.</p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { auth, onAuthStateChanged, logoutUser } from "./firebase.js";
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const menuButton = document.getElementById("menuBtn");
+
+    function closeMenu() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      menuButton.setAttribute("aria-expanded", "false");
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      overlay.classList.toggle("show", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    overlay.addEventListener("click", closeMenu);
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const button = document.getElementById("logoutBtn");
+      button.disabled = true;
+      try {
+        await logoutUser();
+        window.location.replace("login.html");
+      } catch (error) {
+        button.disabled = false;
+        window.alert("We could not sign you out. Please try again.");
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      if (!user.emailVerified && !user.providerData.some(
+        (provider) => provider.providerId === "google.com"
+      )) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      document.getElementById("userEmail").textContent =
+        user.email || user.displayName || "VEEKORA account";
+    });
+  </script>
+</body>
+</html>
