@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a50">
+<meta name="description" content="Manage your VEEKORA wallet, pricing plan and billing activity.">
+<title>Wallet &amp; Plans | VEEKORA</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/veekora-logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172943;font-family:Arial,sans-serif}button{font:inherit;cursor:pointer}.layout{min-height:100vh;display:flex}.sidebar{width:245px;flex-shrink:0;background:#102a50;color:#fff;padding:24px 17px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:22px;font-weight:800;padding:4px 10px 30px}.brand img{width:34px;height:34px;object-fit:contain}.brand span{color:#e0b84f}.nav-label{color:#aebbd0;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:12px 10px}.nav-link{display:block;color:#e9eef7;text-decoration:none;padding:13px 12px;border-radius:9px;margin:3px 0;min-height:44px;font-size:14px}.nav-link:hover,.nav-link.active{background:#1a416e}.sidebar-bottom{margin-top:auto}.signout{width:100%;text-align:left;background:transparent;border:0}.main{flex:1;min-width:0}.topbar{min-height:70px;background:#fff;border-bottom:1px solid #e5eaf1;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;gap:12px}.topbar h2{font-size:18px;margin:0;color:#102a50}.icon-btn{min-height:44px;padding:9px 13px;border:1px solid #d5a83b;border-radius:9px;background:#fff;color:#102a50}.content{max-width:1200px;margin:auto;padding:28px 30px}h1{font-size:27px;color:#102a50;margin:0 0 7px}.muted{color:#6b778a;font-size:13px;line-height:1.6;margin:0}.card{background:#fff;border:1px solid #e4e9f0;border-radius:13px;padding:20px;margin-top:20px;box-shadow:0 4px 16px #102a5008}.wallet-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}.balance{background:#102a50;color:#fff;border-radius:12px;padding:22px}.eyebrow{font-size:12px;color:#c4d1e2}.amount{font-size:32px;font-weight:800;margin:10px 0}.balance p{font-size:12px;color:#d4deeb;line-height:1.6}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{min-height:44px;border:0;border-radius:9px;padding:10px 15px;font-weight:700}.gold{background:#e0b84f;color:#102a50}.outline{background:#fff;color:#102a50;border:1px solid #d5a83b}.plan-summary{border:1px solid #e4e9f0;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center}.tag{display:inline-block;width:max-content;border-radius:20px;background:#eef2f7;color:#58677d;padding:5px 9px;font-size:11px;font-weight:700}.plan-name{font-size:23px;font-weight:800;color:#102a50;margin:10px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.section-head h2{font-size:18px;color:#102a50;margin:0}.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.plan{border:1px solid #e1e7ef;border-radius:12px;padding:17px;display:flex;flex-direction:column;min-width:0}.plan.featured{border-color:#d5a83b}.plan h3{margin:0 0 8px;color:#102a50;font-size:17px}.plan p,.plan ul{font-size:12px;color:#6b778a;line-height:1.7}.plan ul{padding-left:17px;flex:1}.price{font-size:18px;font-weight:800;color:#102a50;margin:7px 0 12px}.plan button{width:100%;min-height:42px;border-radius:8px;border:1px solid #d5a83b;background:#fff;color:#102a50;font-weight:700;opacity:.6;cursor:not-allowed}.notice{padding:12px 14px;border:1px solid #efdfb8;background:#fff9e9;color:#75591e;border-radius:9px;font-size:12px;line-height:1.6;margin-top:15px}.usage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.usage-item{padding:15px;border:1px solid #e5eaf1;border-radius:10px}.usage-item strong{display:block;color:#102a50;font-size:19px;margin-bottom:5px}.usage-item span{font-size:11px;color:#6b778a}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #e8edf3;font-size:12px}th{color:#66748a;background:#f8fafd}.empty{text-align:center;padding:25px 12px}.empty h3{color:#102a50}.empty p{max-width:500px;margin:auto;color:#6b778a;font-size:12px;line-height:1.6}.mobile-brand,.menu-btn{display:none}.overlay{display:none}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;z-index:15;inset:0;background:#07132699}.menu-btn{display:inline-block}.mobile-brand{display:block;font-weight:800;color:#102a50}.topbar{padding:10px 14px}.topbar h2{display:none}.content{padding:22px 12px}.wallet-grid{grid-template-columns:1fr}.usage-grid{grid-template-columns:1fr}.card{padding:14px}}@media(max-width:420px){.plans{grid-template-columns:1fr}.amount{font-size:27px}}
+html[data-theme="dark"] body{background:#0a1931;color:#f4f7fc}html[data-theme="dark"] .topbar,html[data-theme="dark"] .card{background:#13294b;border-color:#294466}html[data-theme="dark"] h1,html[data-theme="dark"] .section-head h2,html[data-theme="dark"] .plan h3,html[data-theme="dark"] .plan-summary h3,html[data-theme="dark"] .plan-name,html[data-theme="dark"] .price,html[data-theme="dark"] .usage-item strong,html[data-theme="dark"] .empty h3{color:#f4f7fc}html[data-theme="dark"] .muted,html[data-theme="dark"] .plan p,html[data-theme="dark"] .plan ul,html[data-theme="dark"] .empty p{color:#c0ccdc}html[data-theme="dark"] .plan,html[data-theme="dark"] .plan-summary,html[data-theme="dark"] .usage-item{background:#13294b;border-color:#294466}html[data-theme="dark"] .plan button,html[data-theme="dark"] .icon-btn{background:#1a365d;color:#fff;border-color:#e0b84f}html[data-theme="dark"] th{background:#1a365d;color:#dce6f4}html[data-theme="dark"] td{color:#d1dbea;border-color:#294466}html[data-theme="dark"] .notice{background:#3b321c;border-color:#8b7130;color:#f4df9b}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+<a class="brand" href="index.html"><img src="assets/veekora-logo.png" alt=""><span>VEEKORA</span></a>
+<div class="nav-label">Workspace</div>
+<a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link" href="create.html">Create a Post</a><a class="nav-link" href="calendar.html">Calendar</a><a class="nav-link" href="accounts.html">Connected Accounts</a><a class="nav-link active" href="wallet.html" aria-current="page">Wallet &amp; Plans</a>
+<div class="nav-label">Account</div><a class="nav-link" href="settings.html">Settings</a>
+<div class="sidebar-bottom"><button class="nav-link signout" id="logoutBtn" type="button">Sign out</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button><span class="mobile-brand">VEEKORA</span><h2>Wallet &amp; Plans</h2></div><button class="icon-btn" id="logoutTopBtn" type="button">Sign out</button></header>
+<div class="content">
+<h1>Wallet &amp; pricing plans</h1><p class="muted">Manage your Pay-As-You-Go balance, subscription and billing activity.</p>
+<section class="card" aria-label="Wallet overview">
+<div class="wallet-grid">
+<div class="balance"><div class="eyebrow">Available wallet balance</div><div class="amount" id="walletBalance">—</div><p id="walletCurrencyNote">Your verified wallet balance and currency will load from your account.</p><div class="actions"><button class="btn gold" disabled>Top up wallet</button><button class="btn outline" disabled>Billing details</button></div></div>
+<div class="plan-summary"><span class="tag">CURRENT PLAN</span><div class="plan-name" id="currentPlan">Loading plan…</div><h3 id="planStatus">Checking subscription status</h3><p class="muted" id="planDescription">Your active plan and renewal information will be retrieved securely from your account.</p></div>
+</div>
+<div class="notice">Payments and wallet credits must be confirmed by VEEKORA's secure backend using verified payment-provider webhooks. Payment actions remain unavailable until that integration is configured.</div>
+</section>
+<section class="card" aria-labelledby="plansTitle"><div class="section-head"><h2 id="plansTitle">Choose your plan</h2><span class="tag">4 available plan types</span></div>
+<div class="plans">
+<article class="plan"><h3>Free</h3><div class="price">Price to be configured</div><p>Start using VEEKORA with a limited allowance.</p><ul><li>Up to 2 posts</li><li>Up to 2 platforms</li><li>Account connection allowance set by plan entitlements</li></ul><button disabled>Plan setup pending</button></article>
+<article class="plan featured"><h3>Pay-As-You-Go</h3><div class="price">Usage-based pricing</div><p>Use wallet funds according to published usage rates.</p><ul><li>Top up when needed</li><li>Charges based on configured usage rates</li><li>Account allowance set by plan entitlements</li></ul><button disabled>Plan setup pending</button></article>
+<article class="plan"><h3>Weekly</h3><div class="price">Weekly price to be configured</div><p>Subscription access billed weekly.</p><ul><li>Weekly subscription period</li><li>Plan-based account allowance</li><li>Renewal and expiry tracking</li></ul><button disabled>Plan setup pending</button></article>
+<article class="plan"><h3>Monthly</h3><div class="price">Monthly price to be configured</div><p>Subscription access billed monthly.</p><ul><li>Monthly subscription period</li><li>Plan-based account allowance</li><li>Renewal and expiry tracking</li></ul><button disabled>Plan setup pending</button></article>
+</div>
+<div class="notice">Plan prices, currency-specific amounts, Pay-As-You-Go rates and exact social-account/platform limits must be configured in VEEKORA's central pricing and entitlement settings before checkout is enabled. No prices or account limits are guessed here.</div>
+</section>
+<section class="card" aria-labelledby="usageTitle"><div class="section-head"><h2 id="usageTitle">Plan usage &amp; limits</h2><a class="muted" href="accounts.html">Manage connected accounts</a></div>
+<div class="usage-grid"><div class="usage-item"><strong id="connectedCount">—</strong><span>Connected social accounts</span></div><div class="usage-item"><strong id="accountLimit">Not configured</strong><span>Account connection allowance</span></div><div class="usage-item"><strong id="platformLimit">Not configured</strong><span>Platform allowance</span></div></div>
+<p class="muted" style="margin-top:12px">Plan limits will be enforced by the backend before a social account can be connected or used for publishing. A plan change or expiry will not silently erase existing account records or published history.</p>
+</section>
+<section class="card" aria-labelledby="transactionsTitle"><div class="section-head"><h2 id="transactionsTitle">Wallet transactions</h2><span class="muted">Recent activity</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td colspan="5">Transactions will appear here after secure wallet integration is enabled.</td></tr></tbody></table></div></section>
+<section class="card" aria-labelledby="billingTitle"><div class="section-head"><h2 id="billingTitle">Subscription &amp; payment history</h2></div><div class="empty"><h3>Billing records are not connected yet</h3><p>Plan changes, payment receipts, renewals, failed payments and refunds will be listed here after the billing backend is implemented.</p></div></section>
+</div>
+</main>
+</div>
+<script src="app.js" defer></script>
+<script type="module">
+import {auth,logoutUser} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+const sidebar=document.getElementById("sidebar"),overlay=document.getElementById("overlay"),menu=document.getElementById("menuBtn");
+function closeMenu(){sidebar.classList.remove("open");overlay.classList.remove("show");menu?.setAttribute("aria-expanded","false");}
+menu?.addEventListener("click",()=>{const open=sidebar.classList.toggle("open");overlay.classList.toggle("show",open);menu.setAttribute("aria-expanded",String(open));});
+overlay.addEventListener("click",closeMenu);
+document.querySelectorAll(".nav-link").forEach(link=>link.addEventListener("click",closeMenu));
+async function signOut(){try{await logoutUser();location.href="login.html";}catch(error){alert("Unable to sign out. Please try again.");}}
+document.getElementById("logoutBtn").addEventListener("click",signOut);
+document.getElementById("logoutTopBtn").addEventListener("click",signOut);
+onAuthStateChanged(auth,user=>{if(!user){location.href="login.html";return;}if(!user.emailVerified&&user.providerData.some(p=>p.providerId==="password"))location.href="login.html";});
+</script>
+</body>
+</html>
