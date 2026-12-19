@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a50">
+  <meta name="description" content="Plan, review and manage your VEEKORA social media publishing calendar.">
+  <title>Content Calendar | VEEKORA</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/veekora-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#14233b}
+    button,select{font:inherit}
+    .layout{min-height:100vh;display:flex}
+    .sidebar{width:245px;flex-shrink:0;background:#102a50;color:#fff;padding:24px 17px;display:flex;flex-direction:column}
+    .brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:22px;font-weight:800;text-decoration:none;padding:4px 10px 30px}
+    .brand img{width:34px;height:34px;object-fit:contain}
+    .brand span{color:#e0b84f}
+    .nav-label{color:#aebbd0;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:12px 10px}
+    .nav-link{display:block;color:#e9eef7;text-decoration:none;padding:13px 12px;border-radius:9px;margin:3px 0;min-height:44px;font-size:14px}
+    .nav-link:hover,.nav-link.active{background:#1a416e;color:#fff}
+    .sidebar-bottom{margin-top:auto}
+    .signout{width:100%;text-align:left;background:transparent;border:0;cursor:pointer}
+    .main{flex:1;min-width:0}
+    .topbar{min-height:72px;background:#fff;border-bottom:1px solid #e5eaf1;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;gap:12px}
+    .topbar h2{font-size:18px;margin:0;color:#102a50}
+    .top-actions{display:flex;gap:9px;align-items:center}
+    .icon-btn{min-height:44px;padding:9px 13px;border:1px solid #d5a83b;border-radius:9px;background:#fff;color:#102a50;cursor:pointer}
+    .content{max-width:1280px;margin:auto;padding:28px 30px}
+    h1{color:#102a50;font-size:27px;margin:0 0 7px}
+    .muted{color:#6b778a;font-size:14px;line-height:1.6;margin:0}
+    .card{background:#fff;border:1px solid #e4e9f0;border-radius:13px;padding:20px;box-shadow:0 4px 16px #102a5008;margin-top:20px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .toolbar-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .toolbar button,.toolbar select{min-height:42px;border:1px solid #d3dbe6;border-radius:8px;background:#fff;color:#263b59;padding:9px 12px}
+    button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e0b84f;outline-offset:2px}
+    .month-label{font-size:19px;font-weight:800;color:#102a50;min-width:160px;text-align:center}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #e5eaf1;border-left:1px solid #e5eaf1;margin-top:18px}
+    .day-name{padding:12px 5px;text-align:center;font-size:12px;font-weight:700;color:#6b778a;background:#f7f9fc;border-right:1px solid #e5eaf1;border-bottom:1px solid #e5eaf1}
+    .day-cell{min-height:112px;padding:8px;border-right:1px solid #e5eaf1;border-bottom:1px solid #e5eaf1;background:#fff;min-width:0;text-align:left;cursor:pointer}
+    .day-cell.other{background:#f8fafc;color:#a3adbb}
+    .day-cell.today{background:#fffaf0}
+    .day-cell.selected{box-shadow:inset 0 0 0 2px #d5a83b}
+    .day-number{font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+    .day-events{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+    .event-chip{display:block;padding:4px 5px;border-radius:5px;background:#e8eff8;color:#24476d;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .event-chip.published{background:#e6f5ec;color:#17643a}
+    .event-chip.partial{background:#fff1d9;color:#80520a}
+    .event-chip.failed{background:#fde9e9;color:#9b2929}
+    .event-chip.cancelled{background:#eceff3;color:#596579}
+    .more-events{font-size:9px;color:#637187}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}
+    .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#66748a}
+    .legend-dot{width:9px;height:9px;border-radius:50%;background:#7894b6}
+    .legend-dot.published{background:#2f9a5d}
+    .legend-dot.partial{background:#d59a2a}
+    .legend-dot.failed{background:#d64b4b}
+    .legend-dot.cancelled{background:#8a94a3}
+    .detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .detail-head h2{font-size:17px;color:#102a50;margin:0}
+    .empty{text-align:center;padding:28px 15px}
+    .empty h3{color:#102a50;margin:8px 0}
+    .empty p{color:#6b778a;font-size:13px;line-height:1.6;max-width:570px;margin:0 auto 15px}
+    .primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:9px;background:#102a50;color:#fff;text-decoration:none;font-weight:700}
+    .status-note{margin-top:16px;padding:12px;border:1px solid #f0dfb5;background:#fff8e8;color:#74551b;border-radius:9px;font-size:12px;line-height:1.6}
+    .mobile-brand,.menu-btn{display:none}
+    .overlay{display:none}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    html[data-theme="dark"] body,body.dark-theme{background:#0a1931;color:#f4f7fc}
+    html[data-theme="dark"] .topbar,body.dark-theme .topbar,html[data-theme="dark"] .card,body.dark-theme .card{background:#13294b;border-color:#294466}
+    html[data-theme="dark"] h1,body.dark-theme h1,html[data-theme="dark"] .topbar h2,body.dark-theme .topbar h2,html[data-theme="dark"] .month-label,body.dark-theme .month-label,html[data-theme="dark"] .detail-head h2,body.dark-theme .detail-head h2,html[data-theme="dark"] .empty h3,body.dark-theme .empty h3{color:#f4f7fc}
+    html[data-theme="dark"] .muted,body.dark-theme .muted,html[data-theme="dark"] .empty p,body.dark-theme .empty p{color:#c0ccdc}
+    html[data-theme="dark"] .toolbar button,html[data-theme="dark"] .toolbar select,body.dark-theme .toolbar button,body.dark-theme .toolbar select,html[data-theme="dark"] .icon-btn,body.dark-theme .icon-btn{background:#1a365d;color:#fff;border-color:#e0b84f}
+    html[data-theme="dark"] .day-name,body.dark-theme .day-name{background:#1a365d;color:#dce6f4;border-color:#294466}
+    html[data-theme="dark"] .day-cell,body.dark-theme .day-cell{background:#13294b;border-color:#294466;color:#f4f7fc}
+    html[data-theme="dark"] .day-cell.other,body.dark-theme .day-cell.other{background:#102441;color:#8294aa}
+    html[data-theme="dark"] .day-cell.today,body.dark-theme .day-cell.today{background:#263b54}
+    html[data-theme="dark"] .event-chip,body.dark-theme .event-chip{background:#203e63;color:#f4f7fc}
+    html[data-theme="dark"] .event-chip.published,body.dark-theme .event-chip.published{background:#194b37}
+    html[data-theme="dark"] .event-chip.partial,body.dark-theme .event-chip.partial{background:#5a431e}
+    html[data-theme="dark"] .event-chip.failed,body.dark-theme .event-chip.failed{background:#5a292d}
+    html[data-theme="dark"] .event-chip.cancelled,body.dark-theme .event-chip.cancelled{background:#344256}
+    html[data-theme="dark"] .primary,body.dark-theme .primary{background:#e0b84f;color:#0a1931}
+    html[data-theme="dark"] .status-note,body.dark-theme .status-note{background:#3b321c;border-color:#8b7130;color:#f4df9b}
+    @media(max-width:850px){.day-cell{min-height:90px;padding:6px}.event-chip{font-size:9px}}
+    @media(max-width:700px){
+      .sidebar{position:fixed;z-index:20;top:0;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:transform .2s ease}
+      .sidebar.open{transform:translateX(0)}
+      .overlay.show{display:block;position:fixed;z-index:15;inset:0;background:#07132699}
+      .menu-btn{display:inline-flex}
+      .mobile-brand{display:block;font-weight:800;color:#102a50}
+      .topbar{min-height:64px;padding:10px 14px}
+      .topbar h2{display:none}
+      .content{padding:22px 12px}
+      .card{padding:12px}
+      .day-name{font-size:10px;padding:9px 2px}
+      .day-cell{min-height:72px;padding:4px}
+      .day-number{font-size:10px}
+      .event-chip{font-size:8px;padding:3px}
+      .month-label{font-size:16px;min-width:130px}
+    }
+    @media(max-width:380px){
+      .day-cell{min-height:58px}
+      .event-chip{display:none}
+      .toolbar button,.toolbar select{font-size:12px;padding:8px}
+      .legend{gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img src="assets/veekora-logo.png" alt=""><span>VEEKORA</span></a>
+      <div class="nav-label">Workspace</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="create.html">Create a Post</a>
+      <a class="nav-link active" href="calendar.html" aria-current="page">Calendar</a>
+      <a class="nav-link" href="accounts.html">Connected Accounts</a>
+      <a class="nav-link" href="wallet.html">Wallet &amp; Plans</a>
+      <div class="nav-label">Account</div>
+      <a class="nav-link" href="settings.html">Settings</a>
+      <div class="sidebar-bottom"><button class="nav-link signout" id="logoutBtn" type="button">Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+          <span class="mobile-brand">VEEKORA</span><h2>Content Calendar</h2>
+        </div>
+        <div class="top-actions"><button class="icon-btn" id="logoutTopBtn" type="button">Sign out</button></div>
+      </header>
+      <div class="content">
+        <h1>Content calendar</h1>
+        <p class="muted">Plan your publishing schedule and review the status of every post across its selected destinations.</p>
+        <section class="card" aria-labelledby="calendarTitle">
+          <h2 id="calendarTitle" class="sr-only">Monthly calendar</h2>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button id="previousMonth" type="button" aria-label="Previous month">←</button>
+              <div class="month-label" id="monthLabel" aria-live="polite">Month Year</div>
+              <button id="nextMonth" type="button" aria-label="Next month">→</button>
+              <button id="todayBtn" type="button">Today</button>
+            </div>
+            <div class="toolbar-group">
+              <label for="viewFilter" class="muted">Show</label>
+              <select id="viewFilter">
+                <option value="all">All activity</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="publishing">Publishing</option>
+                <option value="published">Published</option>
+                <option value="partial">Partially published</option>
+                <option value="failed">Failed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Monthly content calendar"></div>
+          <div class="legend" aria-label="Post status legend">
+            <span class="legend-item"><i class="legend-dot"></i>Scheduled</span>
+            <span class="legend-item"><i class="legend-dot published"></i>Published</span>
+            <span class="legend-item"><i class="legend-dot partial"></i>Partially published</span>
+            <span class="legend-item"><i class="legend-dot failed"></i>Failed</span>
+            <span class="legend-item"><i class="legend-dot cancelled"></i>Cancelled</span>
+          </div>
+          <div class="status-note">Live calendar records will appear when the Firestore post schema and secure scheduling/publishing backend are connected. This page does not claim that posts are currently being published.</div>
+        </section>
+        <section class="card" aria-labelledby="selectedDateTitle">
+          <div class="detail-head"><h2 id="selectedDateTitle">Selected date</h2><span class="muted" id="selectedDateLabel"></span></div>
+          <div class="empty" id="dateDetails" aria-live="polite">
+            <div style="font-size:30px" aria-hidden="true">🗓️</div>
+            <h3>No calendar records yet</h3>
+            <p>Your scheduled and completed post activity will appear here once publishing and scheduling are enabled and connected to your account.</p>
+            <a class="primary" href="create.html">Create a post</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+  <script type="module">
+    import { auth, logoutUser } from "./firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const menuButton = document.getElementById("menuBtn");
+
+    function closeMenu() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      menuButton?.setAttribute("aria-expanded", "false");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    menuButton?.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      overlay.classList.toggle("show", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      overlay.setAttribute("aria-hidden", String(!isOpen));
+    });
+    overlay.addEventListener("click", closeMenu);
+    document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", closeMenu));
+
+    async function signOut() {
+      try {
+        await logoutUser();
+        window.location.href = "login.html";
+      } catch (error) {
+        alert("Unable to sign out. Please try again.");
+      }
+    }
+    document.getElementById("logoutBtn").addEventListener("click", signOut);
+    document.getElementById("logoutTopBtn").addEventListener("click", signOut);
+
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      if (!user.emailVerified && user.providerData.some(provider => provider.providerId === "password")) {
+        window.location.href = "login.html";
+      }
+    });
+
+    let currentMonth = new Date();
+    currentMonth.setDate(1);
+    let selectedDate = new Date();
+    const grid = document.getElementById("calendarGrid");
+    const monthLabel = document.getElementById("monthLabel");
+    const selectedDateLabel = document.getElementById("selectedDateLabel");
+    const filter = document.getElementById("viewFilter");
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    // Records remain empty until the authenticated Firestore calendar query is integrated.
+    // Expected future records: { id, title, scheduledAt, publishedAt, status, destinations }.
+    const calendarRecords = [];
+
+    function formatDate(date) {
+      return date.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    }
+
+    function recordDate(record) {
+      const value = record.scheduledAt || record.publishedAt;
+      if (!value) return null;
+      const date = value instanceof Date ? value : new Date(value);
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+
+    function visibleRecordsFor(date) {
+      return calendarRecords.filter(record => {
+        const itemDate = recordDate(record);
+        const matchesDate = itemDate && itemDate.getFullYear() === date.getFullYear()
+          && itemDate.getMonth() === date.getMonth() && itemDate.getDate() === date.getDate();
+        return matchesDate && (filter.value === "all" || record.status === filter.value);
+      });
+    }
+
+    function renderCalendar() {
+      const year = currentMonth.getFullYear();
+      const month = currentMonth.getMonth();
+      monthLabel.textContent = currentMonth.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      grid.replaceChildren();
+
+      weekdays.forEach(day => {
+        const heading = document.createElement("div");
+        heading.className = "day-name";
+        heading.setAttribute("role", "columnheader");
+        heading.textContent = day;
+        grid.appendChild(heading);
+      });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const previousMonthDays = new Date(year, month, 0).getDate();
+      const today = new Date();
+
+      for (let index = 0; index < 42; index++) {
+        let dayNumber, cellDate, otherMonth = false;
+        if (index < firstDay) {
+          dayNumber = previousMonthDays - firstDay + index + 1;
+          cellDate = new Date(year, month - 1, dayNumber);
+          otherMonth = true;
+        } else if (index >= firstDay + daysInMonth) {
+          dayNumber = index - firstDay - daysInMonth + 1;
+          cellDate = new Date(year, month + 1, dayNumber);
+          otherMonth = true;
+        } else {
+          dayNumber = index - firstDay + 1;
+          cellDate = new Date(year, month, dayNumber);
+        }
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "day-cell";
+        cell.setAttribute("role", "gridcell");
+        cell.setAttribute("aria-label", formatDate(cellDate));
+        if (otherMonth) cell.classList.add("other");
+        if (cellDate.toDateString() === today.toDateString()) cell.classList.add("today");
+        if (cellDate.toDateString() === selectedDate.toDateString()) cell.classList.add("selected");
+
+        const number = document.createElement("span");
+        number.className = "day-number";
+        number.textContent = String(dayNumber);
+        cell.appendChild(number);
+
+        const events = document.createElement("span");
+        events.className = "day-events";
+        visibleRecordsFor(cellDate).slice(0, 3).forEach(record => {
+          const chip = document.createElement("span");
+          chip.className = `event-chip ${record.status || ""}`;
+          chip.textContent = record.title || "Untitled post";
+          events.appendChild(chip);
+        });
+        const count = visibleRecordsFor(cellDate).length;
+        if (count > 3) {
+          const more = document.createElement("span");
+          more.className = "more-events";
+          more.textContent = `+${count - 3} more`;
+          events.appendChild(more);
+        }
+        cell.appendChild(events);
+        cell.addEventListener("click", () => {
+          selectedDate = cellDate;
+          if (otherMonth) currentMonth = new Date(cellDate.getFullYear(), cellDate.getMonth(), 1);
+          renderCalendar();
+          renderSelectedDate();
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderSelectedDate() {
+      selectedDateLabel.textContent = formatDate(selectedDate);
+      const container = document.getElementById("dateDetails");
+      const records = visibleRecordsFor(selectedDate);
+      container.replaceChildren();
+
+      if (!records.length) {
+        const icon = document.createElement("div");
+        icon.setAttribute("aria-hidden", "true");
+        icon.style.fontSize = "30px";
+        icon.textContent = "🗓️";
+        const heading = document.createElement("h3");
+        heading.textContent = "No posts on this date";
+        const message = document.createElement("p");
+        message.textContent = "When your posts are scheduled or published, their destination-by-destination status will be listed here.";
+        const link = document.createElement("a");
+        link.className = "primary";
+        link.href = "create.html";
+        link.textContent = "Create a post";
+        container.append(icon, heading, message, link);
+        return;
+      }
+
+      records.forEach(record => {
+        const article = document.createElement("article");
+        article.style.cssText = "text-align:left;border:1px solid #e4e9f0;border-radius:9px;padding:13px;margin:10px 0";
+        const title = document.createElement("strong");
+        title.textContent = record.title || "Untitled post";
+        const status = document.createElement("p");
+        status.className = "muted";
+        status.textContent = `Status: ${String(record.status || "unknown").replaceAll("-", " ")}`;
+        const destinations = document.createElement("p");
+        destinations.className = "muted";
+        destinations.textContent = `Destinations: ${(record.destinations || []).join(", ") || "Not available"}`;
+        article.append(title, status, destinations);
+        container.appendChild(article);
+      });
+    }
+
+    document.getElementById("previousMonth").addEventListener("click", () => {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1);
+      renderCalendar();
+    });
+    document.getElementById("nextMonth").addEventListener("click", () => {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
+      renderCalendar();
+    });
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      selectedDate = new Date();
+      currentMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+      renderCalendar();
+      renderSelectedDate();
+    });
+    filter.addEventListener("change", () => {
+      renderCalendar();
+      renderSelectedDate();
+    });
+
+    renderCalendar();
+    renderSelectedDate();
+  </script>
+</body>
+</html>
