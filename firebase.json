@@ -4,5 +4,32 @@
   },
   "functions": {
     "source": "functions"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "functions/**",
+      ".git/**",
+      ".firebase/**",
+      "firestore.rules",
+      ".firebaserc",
+      ".gitignore",
+      "package.json",
+      "package-lock.json",
+      "README.md",
+      "*.zip"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/verify-recaptcha",
+        "function": {
+          "functionId": "verifyRecaptcha",
+          "region": "us-central1"
+        }
+      }
+    ]
   }
 }
