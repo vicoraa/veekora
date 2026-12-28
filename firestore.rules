@@ -1,0 +1,141 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validProfileFields(data) {
+      return data.keys().hasOnly([
+        'uid',
+        'email',
+        'displayName',
+        'photoURL',
+        'country',
+        'currency',
+        'timezone',
+        'theme',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
+    // Users can access only their own basic profile.
+    // Financial and subscription fields are excluded.
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && validProfileFields(request.resource.data)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email;
+
+      allow update: if isOwner(userId)
+        && validProfileFields(request.resource.data)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName',
+          'photoURL',
+          'country',
+          'currency',
+          'timezone',
+          'theme',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // Users can access only their own posts.
+    // Clients can create drafts and scheduled post requests.
+    // Publishing results remain backend-controlled.
+    match /posts/{postId} {
+      allow read: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'ownerUid',
+          'text',
+          'caption',
+          'mediaIds',
+          'platforms',
+          'scheduledAt',
+          'timezone',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.status in ['draft', 'scheduled'];
+
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.keys().hasOnly([
+          'ownerUid',
+          'text',
+          'caption',
+          'mediaIds',
+          'platforms',
+          'scheduledAt',
+          'timezone',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.status in ['draft', 'scheduled']
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'text',
+          'caption',
+          'mediaIds',
+          'platforms',
+          'scheduledAt',
+          'timezone',
+          'status',
+          'updatedAt'
+        ]);
+
+      // Only drafts can be deleted by the browser.
+      allow delete: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.status == 'draft';
+    }
+
+    // Media metadata is readable by its owner.
+    // Only trusted Cloud Functions can create, update or delete it.
+    match /media/{mediaId} {
+      allow read: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    // Upload request records are backend-only.
+    match /r2UploadRequests/{uploadId} {
+      allow read, create, update, delete: if false;
+    }
+
+    // Users can read their own wallet.
+    // Only trusted backend code can change wallet balances.
+    match /wallets/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update, delete: if false;
+    }
+
+    // Payment records, OAuth tokens, connected-account credentials,
+    // and every other unlisted collection are denied to browser clients.
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
